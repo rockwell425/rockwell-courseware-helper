@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>课件与作业整理助手</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      width: 360px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      color: #1e293b;
+      background: #ffffff;
+      padding: 0;
+    }
+    .header {
+      background: linear-gradient(135deg, #ea580c, #f97316);
+      color: #ffffff;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header-title {
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hdr-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .hdr-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .hdr-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+    /* 标签导航 */
+    .nav-tabs {
+      display: flex;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .nav-tab {
+      flex: 1;
+      text-align: center;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #64748b;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    .nav-tab.active {
+      color: #ea580c;
+      border-bottom-color: #ea580c;
+      background: #ffffff;
+      font-weight: 600;
+    }
+    .status-bar {
+      padding: 8px 14px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 12px;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tab-content {
+      display: block;
+    }
+    .tab-content.hidden {
+      display: none;
+    }
+    .file-list {
+      max-height: 300px;
+      overflow-y: auto;
+      list-style: none;
+      padding: 6px 12px;
+    }
+    .empty-state {
+      padding: 30px 16px;
+      text-align: center;
+      color: #94a3b8;
+    }
+    .empty-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+    .empty-tip {
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .file-item {
+      padding: 8px 0;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .file-item:last-child {
+      border-bottom: none;
+    }
+    .file-details {
+      flex: 1;
+      min-width: 0;
+    }
+    .file-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: #1e293b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .file-meta {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 3px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .tag {
+      font-size: 10px;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-weight: bold;
+    }
+    .tag-ppt { background: #ffedd5; color: #c2410c; }
+    .tag-doc { background: #dbeafe; color: #1d4ed8; }
+    .tag-pdf { background: #fee2e2; color: #b91c1c; }
+    .tag-xls { background: #dcfce7; color: #15803d; }
+    .tag-other { background: #f1f5f9; color: #475569; }
+    .btn-group {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .btn {
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s;
+    }
+    .btn-download {
+      background: #ea580c;
+      color: #ffffff;
+      font-weight: 500;
+    }
+    .btn-download:hover { background: #c2410c; }
+    .btn-copy {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-copy:hover { background: #e2e8f0; }
+
+    /* 作业复习面板样式 */
+    .hw-action-box {
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      gap: 6px;
+    }
+    .hw-btn {
+      flex: 1;
+      padding: 6px 4px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+      border: none;
+      transition: all 0.2s;
+    }
+    .hw-btn-doc {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .hw-btn-doc:hover { background: #0369a1; }
+    .hw-btn-md {
+      background: #e2e8f0;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+    }
+    .hw-btn-md:hover { background: #cbd5e1; }
+    .hw-btn-copy {
+      background: #e2e8f0;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+    }
+    .hw-btn-copy:hover { background: #cbd5e1; }
+
+    .hw-list {
+      max-height: 250px;
+      overflow-y: auto;
+      padding: 8px 12px;
+      list-style: none;
+    }
+    .hw-item {
+      padding: 8px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 12px;
+    }
+    .hw-item-title {
+      font-weight: 500;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+    .hw-item-ans {
+      font-size: 11px;
+      color: #64748b;
+    }
+    .hw-right-ans {
+      color: #059669;
+      font-weight: bold;
+    }
+
+    .footer {
+      border-top: 1px solid #e2e8f0;
+      padding: 8px 14px;
+      font-size: 11px;
+      color: #94a3b8;
+      background: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-title">
+      <span>📚</span>
+      <span>课件与作业整理助手</span>
+    </div>
+    <div class="hdr-actions">
+      <button id="rescan-btn" class="hdr-btn" title="重新扫描页面">🔄 刷新</button>
+    </div>
+  </div>
+
+  <div class="nav-tabs">
+    <div id="tab-btn-files" class="nav-tab active">📑 课件与资料 (<span id="tab-count-files">0</span>)</div>
+    <div id="tab-btn-hw" class="nav-tab">📝 作业复习 (<span id="tab-count-hw">0</span>)</div>
+  </div>
+
+  <!-- 课件与资料视图 -->
+  <div id="view-files" class="tab-content">
+    <div class="status-bar">
+      <span>已捕获课件：<strong id="item-count">0</strong> 个</span>
+      <button id="dl-all-btn" class="btn btn-download" style="padding: 2px 8px; font-size: 11px;">⬇ 全部下载</button>
+    </div>
+    <ul id="file-list" class="file-list">
+      <li class="empty-state">
+        <div class="empty-icon">🔍</div>
+        <div class="empty-tip">
+          尚未检测到课件。<br>
+          请打开课程平台章节任务点或“资料”页面后点击刷新。
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 作业复习视图 -->
+  <div id="view-hw" class="tab-content hidden">
+    <div class="hw-action-box">
+      <button id="hw-export-doc" class="hw-btn hw-btn-doc" title="导出 Word 复习文档（图片已内嵌）">📄 导出 Word</button>
+      <button id="hw-export-html" class="hw-btn hw-btn-md" title="导出单文件网页（图片已内嵌，可直接打印为 PDF）">🌐 导出网页</button>
+      <button id="hw-export-md" class="hw-btn hw-btn-md" title="导出 Markdown 笔记">📋 导出 MD</button>
+      <button id="hw-copy-all" class="hw-btn hw-btn-copy" title="复制全部试题文本">📑 复制题目</button>
+    </div>
+    <ul id="hw-list" class="hw-list">
+      <li class="empty-state">
+        <div class="empty-icon">📝</div>
+        <div class="empty-tip">
+          尚未检测到已出分作业试题。<br>
+          请打开已做完且出分的作业/测验详情页。
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    <span>已启用防盗链与 Word 导出支持</span>
+    <span id="popup-ver">v1.6.1</span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
